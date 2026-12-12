@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TEMP/CORE - A futuristic temperature conversion system.">
+
+    <title>TEMP/CORE — Temperature Converter</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+    <script type="module" src="scene.js"></script>
+</head>
+
+<body>
+    <canvas id="webgl"></canvas>
+    <!-- Background Effects -->
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            TEMP<span>/</span>CORE
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#converter">CONVERTER</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="section-label">
+                    <span>001</span> / TEMPERATURE CONVERSION SYSTEM
+                </p>
+
+                <h1>
+                    CONTROL THE
+                    <span>TEMPERATURE.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Precision temperature conversion.
+                    Three measurement scales.
+                    One intelligent interface.
+                </p>
+
+                <a href="#converter" class="primary-button">
+                    EXPLORE CONVERTER
+                    <span>↘</span>
+                </a>
+
+            </div>
+
+            <div class="hero-side-info">
+                <span>PRECISION ENGINE</span>
+                <span>CELSIUS / FAHRENHEIT / KELVIN</span>
+                <span>VERSION 1.0</span>
+            </div>
+
+        </section>
+
+
+        <!-- Converter Section -->
+        <section class="converter-section" id="converter">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    <span>002</span> / CONVERSION INTERFACE
+                </p>
+
+                <h2>
+                    TEMPERATURE
+                    <span>ENGINE.</span>
+                </h2>
+
+                <p>
+                    Enter a temperature and select your measurement unit.
+                </p>
+
+            </div>
+
+
+            <div class="converter-container">
+
+                <!-- Input Panel -->
+                <div class="input-panel">
+
+                    <div class="panel-top">
+                        <span>INPUT PARAMETERS</span>
+                        <span class="panel-number">01</span>
+                    </div>
+
+                    <label for="temperature">
+                        ENTER TEMPERATURE
+                    </label>
+
+                    <input
+                        type="number"
+                        id="temperature"
+                        placeholder="00.00"
+                        step="any"
+                    >
+
+                    <label for="input-unit">
+                        SELECT INPUT UNIT
+                    </label>
+
+                    <select id="input-unit">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+
+                    <button type="button" id="convert-btn">
+                        INITIATE CONVERSION
+                        <span>→</span>
+                    </button>
+
+                    <button type="button" id="reset-btn" class="reset-button">
+                        RESET SYSTEM
+                    </button>
+
+                    <p id="error-message" class="error-message" role="alert"></p>
+
+                </div>
+
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+
+                    <div class="panel-top">
+                        <span>CONVERSION OUTPUT</span>
+                        <span class="panel-number">02</span>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <span>CELSIUS</span>
+                            <span>°C</span>
+                        </div>
+
+                        <h3 id="celsius-result">--.--</h3>
+                    </div>
+
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <span>FAHRENHEIT</span>
+                            <span>°F</span>
+                        </div>
+
+                        <h3 id="fahrenheit-result">--.--</h3>
+                    </div>
+
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <span>KELVIN</span>
+                            <span>K</span>
+                        </div>
+
+                        <h3 id="kelvin-result">--.--</h3>
+                    </div>
+
+                    <p class="result-note">
+                        ALL VALUES ARE CALCULATED IN REAL TIME
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3D Card Gallery -->
+        <section id="gallery" style="height: 300vh"></section>
+
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+
+            <p class="section-label">
+                <span>003</span> / SYSTEM INFORMATION
+            </p>
+
+            <h2>
+                THREE SCALES.
+                <span>INFINITE POSSIBILITIES.</span>
+            </h2>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <span>01 / °C</span>
+                    <h3>CELSIUS</h3>
+                    <p>
+                        A temperature scale commonly used
+                        around the world.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <span>02 / °F</span>
+                    <h3>FAHRENHEIT</h3>
+                    <p>
+                        A temperature scale primarily used
+                        in the United States.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <span>03 / K</span>
+                    <h3>KELVIN</h3>
+                    <p>
+                        An absolute temperature scale
+                        used in scientific applications.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#home" class="logo">
+            TEMP<span>/</span>CORE
+        </a>
+
+        <p>
+            ENGINEERED FOR PRECISION.
+        </p>
+
+        <span>© 2026 TEMP/CORE. ALL RIGHTS RESERVED.</span>
+
+    </footer>
+
+</body>
+</html>
