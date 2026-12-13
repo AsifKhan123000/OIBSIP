@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #dde2e8;
+  font-family: "Chivo Mono", monospace;
+}
+
+/* Calculator body */
+.calculator {
+  width: min(340px, 100%);
+  padding: 20px;
+  background: #27374d;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(39, 55, 77, 0.35);
+}
+
+/* Screen */
+.screen {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: #c7d6b0;
+  color: #1e2a1e;
+  border-radius: 10px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
+  text-align: right;
+  overflow-wrap: anywhere; /* long numbers wrap instead of overflowing */
+}
+
+.expression {
+  min-height: 1.4em; /* keeps its space when empty */
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.result {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+/* Keypad */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.key {
+  --face: #f4f6f8;
+  --edge: #aab4c0;
+  height: 60px;
+  border: none;
+  border-radius: 12px;
+  background: var(--face);
+  box-shadow: 0 5px 0 var(--edge);
+  color: #1b2838;
+  font: 600 1.4rem "Chivo Mono", monospace;
+  cursor: pointer;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.operator { --face: #9db2bf; --edge: #657d8d; }
+.utility  { --face: #e8998d; --edge: #b0655a; }
+.equals   { --face: #f2a93b; --edge: #b5761a; }
+
+.key:hover {
+  filter: brightness(0.95);
+}
+
+.key:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+.key:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}
